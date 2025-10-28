@@ -10,7 +10,7 @@ const INITIAL_CENTER = [17.385044, 78.486671];
 
 const vehicleIcon = L.divIcon({
     className: 'text-2xl',
-    html: '<span class="text-red-600">🚗</span>',
+    html: '<span class="text-red-600 rotate-90">🚗</span>',
     iconSize: [24, 24]
 });
 
@@ -56,6 +56,8 @@ const intervalRef = useRef(null);
     }
     playPause()
    },[isPlaying,routeData,currentIndex])
+
+  
   
    const currentPosition = routeData[currentIndex] || routeData[0];
 
@@ -101,14 +103,13 @@ const resetSimulation = () => {
                 {routeData.length>0 &&currentPosition.timeStamp ? new Date(currentPosition.timeStamp).toISOString() : 'N/A'}
             </span>
         </p>
-        {/* Speed calculation function goes here, returning the formatted speed */}
         <p>Speed: <span className="font-medium text-gray-700">{calculateSpeedKmH(currentIndex, routeData)} km/h</span></p>
     </div>
 
     <div className="mt-4 flex gap-2">
         <button
             onClick={togglePlay}
-            className="flex-1 px-4 py-2 text-white font-semibold rounded-lg transition"
+            className="flex-1 px-2 py-2 text-white font-semibold rounded-lg transition"
             style={{ backgroundColor: isPlaying ? '#ef4444' : '#22c55e' }}
         >
             {isPlaying ? 'Pause' : 'Play'}
